@@ -3,6 +3,7 @@ FROM python:3.14-slim AS minimal
 ENV VERSION_COSIGN=3.1.3 \
     VERSION_CT=0.9.0 \
     VERSION_HELM=4.3.2 \
+    VERSION_HELM_DIFF=v3.15.15 \
     ANSIBLE_COMMON_VERSION=v0.11.1
 
 RUN set -x \
@@ -21,7 +22,7 @@ RUN set -x \
  && curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash -s -- --version "v${VERSION_HELM}" \
  && curl -sL https://github.com/databus23.gpg | gpg --import \
  && gpg --list-keys --with-fingerprint EA17A2A206AFF8CD \
- && helm plugin install https://github.com/databus23/helm-diff/releases/latest/download/helm-diff-linux-amd64.tgz \
+ && helm plugin install https://github.com/databus23/helm-diff/releases/download/${VERSION_HELM_DIFF}/helm-diff-linux-amd64.tgz \
  && python3 -m pip install --disable-pip-version-check --no-cache-dir \
         ansible-core==2.22.0 \
         ansible==15.0.0 \
