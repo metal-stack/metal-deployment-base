@@ -21,7 +21,7 @@ jobs:
     secrets: inherit
 
   build-minimal:
-    uses: metal-stack/actions-common/.github/workflows/container-build.yaml@allow-passing-targets
+    uses: metal-stack/actions-common/.github/workflows/container-build.yaml@v1
     secrets: inherit
     with:
       target: minimal
